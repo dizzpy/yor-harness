@@ -1,0 +1,21 @@
+{
+  "name": "yorh-ui",
+  "private": true,
+  "type": "module",
+  "description": "Terminal dashboard for yorh (Ink). Built into dist/yorh-ui.mjs, which is committed.",
+  "scripts": {
+    "build": "esbuild src/main.tsx --bundle --platform=node --target=node22 --format=esm --outfile=dist/yorh-ui.mjs --alias:react-devtools-core=./src/stubs/devtools.ts --define:process.env.NODE_ENV=\\\"production\\\" --banner:js=\"import{createRequire as __cr}from'module';const require=__cr(import.meta.url);\" --minify --legal-comments=none",
+    "typecheck": "tsc --noEmit",
+    "dev": "npm run build && node dist/yorh-ui.mjs"
+  },
+  "dependencies": {
+    "ink": "^8.0.0",
+    "react": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}
