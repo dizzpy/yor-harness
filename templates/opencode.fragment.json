@@ -1,0 +1,106 @@
+{
+  "model": "__BUILD_MODEL__",
+  "instructions": [".yor-agents.md"],
+  "permissions": [
+    {"action": "read", "resource": "*.env", "effect": "deny"},
+    {"action": "read", "resource": "*.env.*", "effect": "deny"},
+    {"action": "read", "resource": "*.env.example", "effect": "allow"},
+    {"action": "read", "resource": "__OC_DIR__/service.json", "effect": "deny"},
+
+    {"action": "edit", "resource": "__OC_DIR__/*", "effect": "deny"},
+    {"action": "edit", "resource": "__HOME__/.yor/harness/*", "effect": "deny"},
+    {"action": "edit", "resource": "__YORH_ROOT__/*", "effect": "deny"},
+    {"action": "edit", "resource": "*/Cellar/yorh/*", "effect": "deny"},
+    {"action": "edit", "resource": "__HOME__/.yor/state/*", "effect": "deny"},
+    {"action": "edit", "resource": "__HOME__/.yor/guards/*", "effect": "deny"},
+    {"action": "edit", "resource": "__HOME__/.yor/backups/*", "effect": "deny"},
+    {"action": "edit", "resource": "__HOME__/.yor/projects/*", "effect": "allow"},
+    {"action": "edit", "resource": "__HOME__/.yor/vault/*", "effect": "allow"},
+    {"action": "external_directory", "resource": "__HOME__/.yor/projects", "effect": "allow"},
+    {"action": "external_directory", "resource": "__HOME__/.yor/projects/*", "effect": "allow"},
+    {"action": "external_directory", "resource": "__HOME__/.yor/vault", "effect": "allow"},
+    {"action": "external_directory", "resource": "__HOME__/.yor/vault/*", "effect": "allow"},
+
+    {"action": "shell", "resource": "*", "effect": "ask"},
+    {"action": "shell", "resource": "git status*", "effect": "allow"},
+    {"action": "shell", "resource": "git diff*", "effect": "allow"},
+    {"action": "shell", "resource": "git log*", "effect": "allow"},
+    {"action": "shell", "resource": "git show*", "effect": "allow"},
+    {"action": "shell", "resource": "git branch", "effect": "allow"},
+    {"action": "shell", "resource": "git branch --show-current", "effect": "allow"},
+    {"action": "shell", "resource": "git branch -a*", "effect": "allow"},
+    {"action": "shell", "resource": "git rev-parse*", "effect": "allow"},
+    {"action": "shell", "resource": "git rev-list*", "effect": "allow"},
+    {"action": "shell", "resource": "git merge-base*", "effect": "allow"},
+    {"action": "shell", "resource": "git ls-files*", "effect": "allow"},
+    {"action": "shell", "resource": "git grep*", "effect": "allow"},
+    {"action": "shell", "resource": "git fetch*", "effect": "allow"},
+    {"action": "shell", "resource": "git switch*", "effect": "allow"},
+
+    {"action": "shell", "resource": "git commit*", "effect": "deny"},
+    {"action": "shell", "resource": "git push*", "effect": "deny"},
+    {"action": "shell", "resource": "git merge *", "effect": "deny"},
+    {"action": "shell", "resource": "git rebase*", "effect": "deny"},
+    {"action": "shell", "resource": "git pull*", "effect": "deny"},
+    {"action": "shell", "resource": "git reset*", "effect": "deny"},
+    {"action": "shell", "resource": "git restore*", "effect": "deny"},
+    {"action": "shell", "resource": "git clean*", "effect": "deny"},
+    {"action": "shell", "resource": "git stash*", "effect": "deny"},
+    {"action": "shell", "resource": "git tag*", "effect": "deny"},
+    {"action": "shell", "resource": "git cherry-pick*", "effect": "deny"},
+    {"action": "shell", "resource": "git revert*", "effect": "deny"},
+    {"action": "shell", "resource": "git branch -D*", "effect": "deny"},
+    {"action": "shell", "resource": "git checkout --*", "effect": "deny"},
+    {"action": "shell", "resource": "git config*", "effect": "deny"},
+    {"action": "shell", "resource": "*git commit*", "effect": "deny"},
+    {"action": "shell", "resource": "*git push*", "effect": "deny"},
+    {"action": "shell", "resource": "rm -rf*", "effect": "deny"},
+    {"action": "shell", "resource": "*rm -rf *", "effect": "deny"},
+    {"action": "shell", "resource": "sudo*", "effect": "deny"},
+    {"action": "shell", "resource": "*sudo *", "effect": "deny"},
+    {"action": "shell", "resource": "npx prisma migrate reset*", "effect": "deny"},
+
+    {"action": "shell", "resource": "* .env*", "effect": "deny"},
+    {"action": "shell", "resource": "*/.env*", "effect": "deny"},
+    {"action": "shell", "resource": "*<.env*", "effect": "deny"},
+    {"action": "shell", "resource": "*.config/opencode*", "effect": "deny"},
+    {"action": "shell", "resource": "*__OC_DIR__*", "effect": "deny"},
+    {"action": "shell", "resource": "*.yor/harness*", "effect": "deny"},
+    {"action": "shell", "resource": "*__YORH_ROOT__*", "effect": "deny"},
+    {"action": "shell", "resource": "*Cellar/yorh*", "effect": "deny"},
+    {"action": "shell", "resource": "*.yor/state*", "effect": "deny"},
+    {"action": "shell", "resource": "*.yor/guards*", "effect": "deny"},
+    {"action": "shell", "resource": "*DEEPSEEK_API_KEY*", "effect": "deny"},
+    {"action": "shell", "resource": "*opencode auth*", "effect": "deny"}
+  ],
+  "agents": {
+    "build": {
+      "model": "__BUILD_MODEL__"
+    },
+    "yor-plan": {
+      "mode": "primary",
+      "model": "__PLAN_MODEL__",
+      "color": "#7C3AED",
+      "description": "Yor planning on the stronger model. Run /yor-dev <id> --plan-only (or /yor-fix --plan-only) here, approve the plan, then switch to build. May fetch, create the branch and write to ~/.yor; never edits project files.",
+      "permissions": [
+        {"action": "edit", "resource": "*", "effect": "deny"},
+        {"action": "edit", "resource": "__HOME__/.yor/projects/*", "effect": "allow"},
+        {"action": "edit", "resource": "__HOME__/.yor/vault/*", "effect": "allow"}
+      ]
+    },
+    "yor-planner": {
+      "mode": "subagent",
+      "model": "__PLAN_MODEL__",
+      "description": "Read-only planner on the stronger model. Give it the story, the requirements and the relevant files; it returns a plan in Yor's plan template. It never edits files or runs commands that change anything.",
+      "permissions": [
+        {"action": "edit", "resource": "*", "effect": "deny"},
+        {"action": "shell", "resource": "*", "effect": "deny"},
+        {"action": "shell", "resource": "git status*", "effect": "allow"},
+        {"action": "shell", "resource": "git diff*", "effect": "allow"},
+        {"action": "shell", "resource": "git log*", "effect": "allow"},
+        {"action": "shell", "resource": "git show*", "effect": "allow"},
+        {"action": "subagent", "resource": "*", "effect": "deny"}
+      ]
+    }
+  }
+}
